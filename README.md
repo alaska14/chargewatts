@@ -34,7 +34,7 @@ macOS's default battery icon hides the most critical information: **How fast is 
 ## 📦 Installation
 
 ### Get ChargeWatts on Gumroad (recommended)
-**[monolabapps.gumroad.com/l/chargewatts](https://monolabapps.gumroad.com/l/chargewatts)** gives you the ready-to-use app as a DMG, plus future updates. Open the DMG and drag `ChargeWatts.app` to `/Applications`.
+**[monolabapps.gumroad.com/l/chargewatts](https://monolabapps.gumroad.com/l/chargewatts)** gives you the ready-to-use app as a DMG, plus future updates — or get all four utilities together in the **[MonoLab 4-App Bundle](https://monolabapps.gumroad.com/l/suite)**. Open the DMG and drag `ChargeWatts.app` to `/Applications`.
 
 > **First launch:** MonoLab apps are not notarized by Apple yet. If macOS says the app can't be verified, right-click the app → **Open** (or System Settings → Privacy & Security → **Open Anyway**) once.
 
