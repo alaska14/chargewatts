@@ -16,6 +16,13 @@ macOS's default battery icon hides the most critical information: **How fast is 
 
 ---
 
+<div align="center">
+  <img src="docs/assets/ChargeWatts-Hover-Demo.gif" alt="ChargeWatts: plugging in shows the charger wattage in the menu bar, hovering shows the live draw" width="100%">
+  <p><em>Real capture, 7 seconds: plug in, read the wattage, hover for the live draw.</em></p>
+</div>
+
+---
+
 ## ✨ Features
 
 - 🎯 **1:1 Stock Apple Visual Replication:** Evaluated directly against the native macOS Golden Gate battery cutout (MSE 0.050). Looks completely indistinguishable from the stock battery.
