@@ -18,7 +18,7 @@ macOS's default battery icon hides the most critical information: **How fast is 
 
 <div align="center">
   <img src="docs/assets/ChargeWatts-Hover-Demo.gif" alt="ChargeWatts: plugging in shows the charger wattage in the menu bar, hovering shows the live draw" width="100%">
-  <p><em>Real capture, 4 seconds: plug in, read the wattage, hover for the live draw.</em></p>
+  <p><em>Real capture, 5 seconds: MagSafe in, the wattage appears without touching anything, then hover for the live draw.</em></p>
 </div>
 
 ---
