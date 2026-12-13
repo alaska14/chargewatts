@@ -5,6 +5,8 @@
 
 extern CFDictionaryRef IOPSCopyExternalPowerAdapterDetails(void);
 
+#import "UpdateChecker.h"
+
 @interface AppDelegate : NSObject <NSApplicationDelegate>
 @property (strong, nonatomic) NSStatusItem *statusItem;
 @property (strong, nonatomic) NSTrackingArea *trackingArea;
@@ -112,6 +114,10 @@ static void terminationSignalHandler(int sig) {
     [self setupTrackingArea];
     [self ensureAutoStart];
     [self ensureStockBatteryReplaced];
+    // Update check: once a day, one notification per new version, silent when offline.
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [MonoLabUpdates silentCheck];
+    });
 }
 
 - (void)setupTrackingArea {
@@ -655,6 +661,14 @@ static void terminationSignalHandler(int sig) {
 
     [menu addItem:[NSMenuItem separatorItem]];
 
+    NSMenuItem *updateItem = [[NSMenuItem alloc] initWithTitle:@"Check for Updates..." action:@selector(checkForUpdates) keyEquivalent:@""];
+    updateItem.target = self;
+    [menu addItem:updateItem];
+
+    NSMenuItem *bugItem = [[NSMenuItem alloc] initWithTitle:@"🐞 Report a Bug..." action:@selector(reportBug) keyEquivalent:@""];
+    bugItem.target = self;
+    [menu addItem:bugItem];
+
     NSMenuItem *aboutItem = [[NSMenuItem alloc] initWithTitle:@"About ChargeWatts" action:@selector(showAbout) keyEquivalent:@""];
     aboutItem.target = self;
     [menu addItem:aboutItem];
@@ -679,6 +693,14 @@ static void terminationSignalHandler(int sig) {
 
 - (void)openFeedback {
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:@"https://github.com/alaska14/chargewatts/issues"]];
+}
+
+- (void)checkForUpdates {
+    [MonoLabUpdates manualCheck];
+}
+
+- (void)reportBug {
+    [MonoLabUpdates reportProblem];
 }
 
 - (void)showAbout {
@@ -844,6 +866,14 @@ static void terminationSignalHandler(int sig) {
 
 int main(int argc, const char * argv[]) {
     @autoreleasepool {
+        NSMutableArray<NSString *> *monolabArgs = [NSMutableArray array];
+        for (int i = 0; i < argc; i++) [monolabArgs addObject:@(argv[i])];
+        [MonoLabUpdates configureWithAppKey:@"ChargeWatts"
+                                 productURL:@"https://monolabapps.gumroad.com/l/chargewatts"
+                                       repo:@"chargewatts"
+                                diagnostics:nil];
+        if ([MonoLabUpdates handleArguments:monolabArgs]) return 0;
+
         NSApplication *app = [NSApplication sharedApplication];
         AppDelegate *delegate = [[AppDelegate alloc] init];
         app.delegate = delegate;

@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 NAME=ChargeWatts
 BUNDLE_ID=com.monolab.chargewatts
-VERSION=1.2.4
+VERSION=1.3.0
 SDK=${SDK:-$(xcrun --show-sdk-path)}
 
 APP=build/$NAME.app
@@ -38,6 +38,6 @@ PLIST
 
 clang -O2 -fobjc-arc -Wno-writable-strings -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 \
   -isysroot "$SDK" -framework Cocoa -framework IOKit \
-  $NAME.m -o "$APP/Contents/MacOS/$NAME"
+  $NAME.m UpdateChecker.m -o "$APP/Contents/MacOS/$NAME"
 codesign --force --deep --sign - "$APP"
 echo "Built $APP ($VERSION)"
