@@ -4,7 +4,7 @@
   <h1>ChargeWatts</h1>
   <p><strong>1:1 pixel-perfect Apple battery replacement that shows live wattage on hover & plug-in.</strong></p>
 
-  [![Get it on Gumroad](https://img.shields.io/badge/Get_it_on_Gumroad-%242.99+-102039?style=for-the-badge&logo=gumroad&logoColor=white)](https://monolabapps.gumroad.com/l/chargewatts)
+  [![Get it on Gumroad](https://img.shields.io/badge/Get_it_on_Gumroad-%242.99-102039?style=for-the-badge&logo=gumroad&logoColor=white)](https://monolabapps.gumroad.com/l/chargewatts)
   [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge)](LICENSE)
 </div>
 
